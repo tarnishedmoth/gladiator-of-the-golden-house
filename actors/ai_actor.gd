@@ -3,7 +3,7 @@ class_name AIActor extends Actor
 ## Base class for actors with AI behaviors. Extend this class and override its methods to implement
 ## unique behaviors. This base implementation simply picks randomly from its list of usable actions.
 
-const DO_NOTHING_ACTION: Resource = preload("res://actions/action_do-nothing.gd")
+const DO_NOTHING_ACTION: Resource = preload("res://actions/prefabs/do-nothing.tres")
 
 @export var drop_chance:float = 0.0
 
@@ -30,6 +30,7 @@ enum ActionSelection {
 @export var always_prioritize_nearest_hostile: bool = true
 @export var move_behavior:MoveBehavior = MoveBehavior.TO_TARGET
 @export var selection_behavior:ActionSelection = ActionSelection.NO_REPEATS
+@export var prevent_do_nothing_for_x_turns:int = 0 ## Prevent selecting the "do nothing" action in the first x turns
 
 ## this is simple, does not consider attack action pattern TODO
 ## DEPRECATED: Use [member move_behavior] instead of move_towards_target
@@ -68,6 +69,15 @@ func choose_action(claimed_tiles: Array[Vector2i], list_of_usable_actions: Array
 	if list_of_usable_actions.is_empty():
 		push_error("No usable actions configured!")
 		return null
+		
+	if prevent_do_nothing_for_x_turns > 0:
+		if director.turn_count <= prevent_do_nothing_for_x_turns:
+			var o_size: int = list_of_usable_actions.size()
+			list_of_usable_actions = list_of_usable_actions.filter(
+				func(a: Action): return not a == DO_NOTHING_ACTION
+			)
+			var n_size: int = list_of_usable_actions.size()
+			p("Removed DO NOTHING from selectable action pool; original size %d new size %d." % [o_size, n_size])
 	
 	match select_behavior:
 		ActionSelection.RANDOM:

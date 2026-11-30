@@ -16,6 +16,7 @@ const DIRECTOR_CHANGE_TIMEOUT: float = 0.4
 var actors: Array[Actor] ## Order of items in array is important.
 
 var is_active: bool = false
+var turn_count: int = 0 ## not the same as Level.turn_count. This is the number of the current turn (increments at start of turn).
 
 func p(args):
 	print_rich("[bgcolor=black][color=white]", "Director %s : " % name, args)
@@ -30,6 +31,7 @@ func p(args):
 func take_turn() -> void:
 	## Do turn stuff
 	is_active = true
+	turn_count += 1
 	if VERBOSE: p("It's my turn!..")
 	await get_tree().create_timer(DIRECTOR_CHANGE_TIMEOUT).timeout ## waiting
 	

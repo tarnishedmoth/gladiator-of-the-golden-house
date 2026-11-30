@@ -25,6 +25,7 @@ alt_behavior = 1
 alt_actions_to_queue_this_turn = 1
 usable_actions = Array[ExtResource("2_ljita")]([ExtResource("7_howhe"), ExtResource("8_m4ojx"), ExtResource("5_d21h2"), ExtResource("6_lvx35"), ExtResource("6_u4bj3")])
 selection_behavior = 1
+prevent_do_nothing_for_x_turns = 3
 character_visual_root = NodePath("Eyeguy")
 health_bar = NodePath("health")
 speech_bubble = NodePath("SpeechBubble")
