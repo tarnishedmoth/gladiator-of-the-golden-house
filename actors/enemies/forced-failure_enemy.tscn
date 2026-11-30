@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c1pxd5u1bvu2i" path="res://actions/requirements/requirement.gd" id="4_76b1t"]
 [ext_resource type="Script" uid="uid://dwk83a2nxfweb" path="res://actions/attack.gd" id="5_8nrpf"]
 [ext_resource type="Texture2D" uid="uid://bnepfqy7b6vc0" path="res://characters/zombie/zombie_anim.png" id="7_0mr4u"]
+[ext_resource type="Material" uid="uid://ba42heu1d306" path="res://characters/colosseum-crowd/blob-parts/shadow_canvas-item-material.tres" id="7_8clo5"]
 [ext_resource type="PackedScene" uid="uid://bg6bvpn5h72gn" path="res://sfx/actor_sfx.tscn" id="8_3kdj8"]
 [ext_resource type="AudioStream" uid="uid://w28woonpa38s" path="res://sfx/monster_10.wav" id="8_jjh3e"]
 [ext_resource type="AudioStream" uid="uid://bdgcc55bk3k1s" path="res://sfx/player-move.wav" id="9_8clo5"]
@@ -102,6 +103,17 @@ _data = {
 &"get_hit": SubResource("Animation_2ku68")
 }
 
+[sub_resource type="Gradient" id="Gradient_5h1ap"]
+offsets = PackedFloat32Array(0.18604651, 1)
+colors = PackedColorArray(0.8089983, 0.8089983, 0.8089982, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_76b1t"]
+gradient = SubResource("Gradient_5h1ap")
+width = 16
+height = 12
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_xtwdl"]
 stream_count = 2
 stream_0/stream = ExtResource("8_jjh3e")
@@ -137,6 +149,13 @@ hframes = 6
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="Zombie" unique_id=448592839]
 libraries/ = SubResource("AnimationLibrary_h1mkt")
+
+[node name="Shadow" type="Sprite2D" parent="Zombie" unique_id=163878515]
+z_index = -1
+material = ExtResource("7_8clo5")
+position = Vector2(1, 16)
+scale = Vector2(1.66, 0.66)
+texture = SubResource("GradientTexture2D_76b1t")
 
 [node name="ActorSfx" parent="." unique_id=1664019728 instance=ExtResource("8_3kdj8")]
 override_move = SubResource("AudioStreamRandomizer_6nq4w")
