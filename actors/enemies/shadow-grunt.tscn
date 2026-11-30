@@ -27,6 +27,7 @@ max_health = 24
 [node name="PlayerArt" type="Node2D" parent="." unique_id=1481137980]
 modulate = Color(0.04755766, 0.047557645, 0.047557645, 1)
 script = ExtResource("7_rj8h8")
+delete_shadow_sprite = true
 
 [node name="ActorSfx" parent="." unique_id=1664019728 instance=ExtResource("9_jopr1")]
 
