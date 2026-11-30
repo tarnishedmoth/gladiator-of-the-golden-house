@@ -15,6 +15,7 @@
 script = ExtResource("1_2x72r")
 drop_chance = 0.45
 usable_actions = Array[ExtResource("2_c1r3x")]([ExtResource("3_k3lla"), ExtResource("4_5owvr"), ExtResource("5_knjbo"), ExtResource("6_qpcwm")])
+always_can_choose_facing = true
 character_visual_root = NodePath("PlayerArt")
 health_bar = NodePath("health")
 speech_bubble = NodePath("SpeechBubble")

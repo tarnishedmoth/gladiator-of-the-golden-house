@@ -26,6 +26,7 @@ enum ActionSelection {
 @export var action_preview: ActionPreview ## DEPRECATED functionality has been merged into [Actor], see [method Actor.render_preview_for_action].
 
 @export_group("Behaviors")
+@export var always_can_choose_facing: bool = false
 @export var always_prioritize_nearest_hostile: bool = true
 @export var move_behavior:MoveBehavior = MoveBehavior.TO_TARGET
 @export var selection_behavior:ActionSelection = ActionSelection.NO_REPEATS
@@ -146,7 +147,7 @@ func plan_action_details(action: Action, claimed_tiles: Array[Vector2i]) -> void
 	if action is ActionMove:
 		if debug: p("Planning ActionMove.")
 		
-		if action.allow_facing_before:
+		if action.allow_facing_before or always_can_choose_facing:
 			var facing_direction: Facing.Cardinal
 			if hostile_target:
 				facing_direction = get_facing_direction_to_hostile_target()
@@ -209,7 +210,7 @@ func plan_action_details(action: Action, claimed_tiles: Array[Vector2i]) -> void
 
 
 	elif action is ActionAttack:
-		if action.allow_facing_before:
+		if action.allow_facing_before or always_can_choose_facing:
 			set_facing(get_facing_direction_to_hostile_target())
 		
 		if not action.aoe_pattern:
@@ -276,7 +277,7 @@ func plan_action_details(action: Action, claimed_tiles: Array[Vector2i]) -> void
 		action.set_target(choice_target)
 	
 	elif action is ActionSpawn:
-		if action.allow_facing_before:# or action.allow_facing_after:
+		if action.allow_facing_before or always_can_choose_facing:# or action.allow_facing_after:
 			set_facing(get_facing_direction_to_hostile_target())
 		
 		if not action.spawn_at_all_tiles:
@@ -418,8 +419,9 @@ func preview_ai_attack(index: int = 0)-> void:
 	#action_preview.hide_preview_action()
 
 ## This is checked/enforced in [method queue_new_actions_for_next_turn].
-func set_facing_after_planning(cardinal_direction: Facing.Cardinal) -> void:
-	_set_facing_direction_after_planning = cardinal_direction
+## -- seems to be unused...
+#func set_facing_after_planning(cardinal_direction: Facing.Cardinal) -> void:
+	#_set_facing_direction_after_planning = cardinal_direction
 
 ## NOTICE It's very important that you set facing only *after* the queue has been populated.
 ## If you set facing while populating the queue, targets can become corrupted.
