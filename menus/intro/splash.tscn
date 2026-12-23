@@ -36,7 +36,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-color = Color(0.83137256, 0.5019608, 0.3019608, 1)
+color = Color(0.40165362, 0.63288057, 0.73481435, 1)
 
 [node name="Studio" type="Sprite2D" parent="UI" unique_id=409209664]
 unique_name_in_owner = true

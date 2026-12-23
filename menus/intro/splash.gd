@@ -11,7 +11,7 @@ signal finished
 @onready var margin_container: MarginContainer = $UI/MarginContainer
 
 func _ready() -> void:
-	version.text = "v" + Main.get_project_version()
+	version.text = "v" + Main.get_project_version() + " winter seasonal"
 	await animate()
 	finished.emit()
 
