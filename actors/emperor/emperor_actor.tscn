@@ -27,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://bqchdo0a7yi27" path="res://sfx/tentacle-attack.ogg" id="17_u5h0j"]
 [ext_resource type="AudioStream" uid="uid://da4a12lo5xwe" path="res://sfx/tentacle-hit.ogg" id="18_ofs2a"]
 [ext_resource type="AudioStream" uid="uid://carpxxasddeyi" path="res://sfx/hemorrhage.wav" id="19_a7yyu"]
+[ext_resource type="Texture2D" uid="uid://cg8j8n6gpapbw" path="res://characters/colosseum-crowd/blob-parts/winterhat.png" id="22_xrolv"]
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_mnhjp"]
 random_pitch = 1.0472941
@@ -117,6 +118,11 @@ region_rect = Rect2(32, 0, 32, 64)
 position = Vector2(11, -12)
 texture = ExtResource("5_riujt")
 flip_h = true
+
+[node name="Winterhat" type="Sprite2D" parent="VisualRoot" unique_id=932592477]
+position = Vector2(11, -42)
+scale = Vector2(3, 3)
+texture = ExtResource("22_xrolv")
 
 [node name="OneLiners" parent="." unique_id=1096534424 instance=ExtResource("7_riujt")]
 position = Vector2(9, -103)

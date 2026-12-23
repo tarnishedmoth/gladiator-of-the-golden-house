@@ -58,11 +58,12 @@ func bake_blob() -> void:
 	
 	var textures: Array[Texture2D]
 	## Order is important.
-	if _hood.texture: textures.append(_hood.texture)
+	#if _hood.texture: #textures.append(_hood.texture) ## normal
 	textures.append(_body.texture)
 	textures.append(_clothes.texture)
 	textures.append(_armor.texture)
 	textures.append(_hair.texture)
+	if _hood.texture: textures.append(_hood.texture) ## hat mode
 	
 	baked.texture = BlobOven.bake(textures)
 	add_child(baked)
