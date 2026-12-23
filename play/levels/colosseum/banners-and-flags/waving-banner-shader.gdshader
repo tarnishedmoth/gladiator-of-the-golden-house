@@ -49,7 +49,7 @@ void fragment() {
     }
 
     // Retrieve the texture color from the modified UV coordinates.
-    vec4 tex_color = texture(TEXTURE, distorted_uv);
+	vec4 tex_color = texture(TEXTURE, distorted_uv);
 
     // Discard pixels that are nearly transparent.
     if (tex_color.a < 0.1) {
@@ -57,5 +57,7 @@ void fragment() {
     }
 
     // Output the final color.
-    COLOR = tex_color;
+	COLOR = tex_color;
+	// winter mode
+    COLOR = tex_color / 2.0 + vec4(0.1, 0.34, 0.42, 0.0) ;
 }

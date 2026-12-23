@@ -1,17 +1,18 @@
 [gd_scene format=3 uid="uid://3wrjbpemvs03"]
 
 [ext_resource type="Script" uid="uid://bh1yoycm3al6k" path="res://play/levels/colosseum/colosseum_background.gd" id="1_5foc1"]
-[ext_resource type="Texture2D" uid="uid://c7756fp7ewtxe" path="res://play/levels/colosseum/colosseum-background-layer1-rev4.png" id="1_cc5d6"]
 [ext_resource type="Texture2D" uid="uid://dcuxaplede7yk" path="res://play/levels/colosseum/colosseum-background-layer1.png" id="1_v3s0n"]
 [ext_resource type="PackedScene" uid="uid://ua1ksh0d8wqk" path="res://play/levels/colosseum/rune_particles_v2.tscn" id="2_5foc1"]
 [ext_resource type="PackedScene" uid="uid://blebayxrcyshs" path="res://vfx/scrolling_clouds.tscn" id="2_2426h"]
 [ext_resource type="Script" uid="uid://c1mla0ywbxk60" path="res://characters/colosseum-crowd/crowd.gd" id="3_2rg4j"]
+[ext_resource type="Texture2D" uid="uid://wjh4xki7ucw0" path="res://play/levels/colosseum/colosseum-background-layer1-rev4_winter.png" id="3_pgk8x"]
 [ext_resource type="Material" uid="uid://chc2uvbtjqtj8" path="res://play/levels/colosseum/banners-and-flags/waving-banner-material.tres" id="4_2rg4j"]
 [ext_resource type="Texture2D" uid="uid://du84d6vu47bti" path="res://play/levels/colosseum/banners-and-flags/banners-top.png" id="4_2426h"]
 [ext_resource type="Material" uid="uid://c67vjko6cm0ib" path="res://play/levels/colosseum/banners-and-flags/waving-flag-material.tres" id="4_qq43s"]
 [ext_resource type="Texture2D" uid="uid://b5pw00yp2hvie" path="res://play/levels/colosseum/banners-and-flags/flag.png" id="5_xp1k0"]
 [ext_resource type="PackedScene" uid="uid://dwfr86j8i7cp4" path="res://dialogue/one_liners.tscn" id="7_pgk8x"]
 [ext_resource type="Resource" uid="uid://c0bk22awn1bq1" path="res://dialogue/strings_crowd.tres" id="8_jsn88"]
+[ext_resource type="PackedScene" uid="uid://vj4yte3f3owc" path="res://vfx/snow.tscn" id="13_jsn88"]
 
 [node name="BackgroundColosseum" type="Node2D" unique_id=651320207]
 script = ExtResource("1_5foc1")
@@ -25,7 +26,7 @@ position = Vector2(0, 68)
 [node name="Nonemissive" type="Node2D" parent="." unique_id=765378401]
 
 [node name="BackdropClean" type="Sprite2D" parent="Nonemissive" unique_id=246538964]
-texture = ExtResource("1_cc5d6")
+texture = ExtResource("3_pgk8x")
 
 [node name="BackdropRed" type="Sprite2D" parent="Nonemissive" unique_id=1019663518]
 modulate = Color(1, 1, 1, 0)
@@ -353,3 +354,6 @@ material = ExtResource("4_2rg4j")
 position = Vector2(182, -358)
 scale = Vector2(-1, 1)
 texture = ExtResource("4_2426h")
+
+[node name="Snow" parent="." unique_id=964509537 instance=ExtResource("13_jsn88")]
+position = Vector2(0, -256)

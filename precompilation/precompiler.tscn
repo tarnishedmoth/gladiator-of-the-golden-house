@@ -48,7 +48,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ebjwa")
-scene_list = PackedStringArray("uid://btc7017djqs4e", "uid://v7bxmuh8pp83", "uid://cnjj4x8vv6fpo", "uid://b0hnkme2hu37c", "uid://b8g0o8rwa4uvg", "uid://b11vclccqbpug", "uid://dpamc84gay4r0", "uid://dn6c0djtf3s2p", "uid://ua1ksh0d8wqk")
+scene_list = PackedStringArray("uid://btc7017djqs4e", "uid://v7bxmuh8pp83", "uid://cnjj4x8vv6fpo", "uid://b0hnkme2hu37c", "uid://b8g0o8rwa4uvg", "uid://b11vclccqbpug", "uid://dpamc84gay4r0", "uid://dn6c0djtf3s2p", "uid://ua1ksh0d8wqk", "uid://vj4yte3f3owc")
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=1127562814]
 modulate = Color(1, 1, 1, 0.003921569)
