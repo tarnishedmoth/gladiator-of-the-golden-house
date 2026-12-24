@@ -127,11 +127,14 @@ static func get_filepath_for_slot(slot:int = 0) -> String:
 
 #region FILE ACCESS
 
-static func delete_file(file_path: String) -> void:
+static func delete_save(slot: int = current_save_slot) -> void:
+	var file_path: String = get_filepath_for_slot(slot)
 	if not DirAccess.dir_exists_absolute(file_path.get_base_dir()):
 		push_error("Failed to access directory.")
 		return
-	DirAccess.remove_absolute(file_path)
+	if FileAccess.file_exists(file_path):
+		OS.move_to_trash(ProjectSettings.globalize_path(file_path))
+		p("Deleted save in slot %d. (%s)" % [slot, file_path])
 
 static func backup_file(file_path: String) -> void:
 	if not FileAccess.file_exists(file_path):

@@ -51,4 +51,4 @@ func check_objectives() -> void:
 		Main.halt("NOT IMPLEMENTED")
 		
 		assert(SaveLoad.current_save_slot == SaveLoad.ENDLESS_SAVE_SLOT) ## potential to harm other slots
-		SaveLoad.delete_file(SaveLoad.get_filepath_for_slot(SaveLoad.current_save_slot))
+		SaveLoad.delete_save()

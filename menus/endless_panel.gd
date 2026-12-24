@@ -6,7 +6,6 @@ extends MarginContainer
 
 func _ready() -> void:
 	assert(display_summary)
-	
 	visibility_changed.connect(_on_visibility_changed)
 	
 
