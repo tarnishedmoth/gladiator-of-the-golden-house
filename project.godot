@@ -42,7 +42,7 @@ mouse_cursor/tooltip_position_offset=Vector2(16, 10)
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot-idea-board/plugin.cfg", "res://addons/project-time-tracker/plugin.cfg")
+enabled=PackedStringArray("res://addons/Todo_Manager/plugin.cfg", "res://addons/godot-idea-board/plugin.cfg", "res://addons/project-time-tracker/plugin.cfg")
 
 [godot_idea_board]
 
