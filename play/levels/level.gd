@@ -54,6 +54,7 @@ var directors: Array[Director] = [] ## A list of all player and AI directors in 
 var current_director_idx: int = -1 ## The index of the current director within [member directors].
 var waiting_to_finish: Array[Director] = [] ## A list of all directors who need to complete their turn before the cycle repeats.
 @onready var pick_up_manager: PickUpManager = %PickUpManager
+@onready var _directors_node: Node2D = %Directors
 
 @warning_ignore_start("unused_private_class_variable")
 ## Random level rotation/mirroring
@@ -231,11 +232,11 @@ func start_game() -> void:
 	TargetFinder.setup(base_tile_map_layer)
 
 	## Replace placeholders with chosen starting class
-	for child in %Directors.get_children(): ## Maybe not very efficient
+	for child in _directors_node.get_children(): ## Maybe not very efficient
 		if child is PlayerInsertPlaceholder:
 			child.replace()
 	## Find and connect signals
-	for child in %Directors.get_children():
+	for child in _directors_node.get_children():
 		if child is Director:
 			## Skip hidden directors to be set up some other way.
 			if child.visible:

@@ -2,13 +2,20 @@
 
 [ext_resource type="Script" uid="uid://cuf33115kddv2" path="res://play/levels/endless/level_endless.gd" id="1_8ayac"]
 [ext_resource type="Script" uid="uid://cckqjjqv74g4g" path="res://utils/tool-button_level-template.gd" id="2_e8g44"]
+[ext_resource type="PackedScene" uid="uid://cxi4p8eptxxm4" path="res://actors/enemies/bomb_grunt.tscn" id="2_k87p5"]
 [ext_resource type="PackedScene" uid="uid://3wrjbpemvs03" path="res://play/levels/colosseum/colosseum-background.tscn" id="2_ryp3p"]
 [ext_resource type="Material" uid="uid://bng44fo6whcky" path="res://vfx/light-only_canvas-item-material.tres" id="3_4phqr"]
+[ext_resource type="PackedScene" uid="uid://cwiyis2d60hie" path="res://actors/enemies/dagger_grunt.tscn" id="3_34s5w"]
+[ext_resource type="PackedScene" uid="uid://cp7oafdqv5rpl" path="res://actors/enemies/legate/legate.tscn" id="4_7r00h"]
 [ext_resource type="Texture2D" uid="uid://chcat6kgh1tb3" path="res://play/tile-atlases/hexagon-grid-cool.png" id="4_h874h"]
+[ext_resource type="PackedScene" uid="uid://riabfvwpcg63" path="res://actors/enemies/legionary.tscn" id="5_31swc"]
 [ext_resource type="Script" uid="uid://4qohp0g814ff" path="res://utils/tilemap_debug_coordinates.gd" id="5_60v1w"]
+[ext_resource type="PackedScene" uid="uid://ejnph3bniuxd" path="res://actors/enemies/xbow_legionary.tscn" id="6_k3mva"]
 [ext_resource type="PackedScene" uid="uid://dgn7uo77dus0i" path="res://utils/grid_tint.tscn" id="6_ubfr6"]
 [ext_resource type="Script" uid="uid://b8rocr8na0vw7" path="res://pick-ups/pick_up_manager.gd" id="7_anif1"]
+[ext_resource type="PackedScene" uid="uid://dyuwwrkerfdcn" path="res://actors/enemies/legate/legate_pro.tscn" id="7_lwssq"]
 [ext_resource type="Script" uid="uid://bab0cowpfbqgf" path="res://pick-ups/pickup_entry.gd" id="8_sjcjm"]
+[ext_resource type="PackedScene" uid="uid://do8k4mne34fsw" path="res://actors/enemies/chariot/chariot.tscn" id="8_tdfhx"]
 [ext_resource type="Resource" uid="uid://4dlrnlkmxkuy" path="res://pick-ups/created_pickups/pickup_data/heal_gradual.tres" id="9_gt4jv"]
 [ext_resource type="Resource" uid="uid://bq8t0b6fk1e7n" path="res://pick-ups/created_pickups/pickup_data/heal_10.tres" id="10_cppe6"]
 [ext_resource type="PackedScene" uid="uid://btt45gb4p850m" path="res://play/camera/camera.tscn" id="11_widxd"]
@@ -78,6 +85,15 @@ fill_to = Vector2(0.5, 0)
 texture_filter = 3
 position = Vector2(480, 270)
 script = ExtResource("1_8ayac")
+actor_pool = Dictionary[PackedScene, int]({
+ExtResource("2_k87p5"): 80,
+ExtResource("3_34s5w"): 30,
+ExtResource("4_7r00h"): 30,
+ExtResource("5_31swc"): 45,
+ExtResource("6_k3mva"): 50,
+ExtResource("7_lwssq"): 45,
+ExtResource("8_tdfhx"): 80
+})
 base_tile_map_layer = NodePath("TileMapLayers/BaseTileMapLayer")
 tile_interactor = NodePath("MouseFollower/TileMapInteractor")
 hud = NodePath("HUD")
