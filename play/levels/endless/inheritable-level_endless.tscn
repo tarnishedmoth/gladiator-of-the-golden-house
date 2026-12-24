@@ -1,0 +1,211 @@
+[gd_scene format=4 uid="uid://nbv7kflp8sga"]
+
+[ext_resource type="Script" uid="uid://cuf33115kddv2" path="res://play/levels/endless/level_endless.gd" id="1_8ayac"]
+[ext_resource type="Script" uid="uid://cckqjjqv74g4g" path="res://utils/tool-button_level-template.gd" id="2_e8g44"]
+[ext_resource type="PackedScene" uid="uid://3wrjbpemvs03" path="res://play/levels/colosseum/colosseum-background.tscn" id="2_ryp3p"]
+[ext_resource type="Material" uid="uid://bng44fo6whcky" path="res://vfx/light-only_canvas-item-material.tres" id="3_4phqr"]
+[ext_resource type="Texture2D" uid="uid://chcat6kgh1tb3" path="res://play/tile-atlases/hexagon-grid-cool.png" id="4_h874h"]
+[ext_resource type="Script" uid="uid://4qohp0g814ff" path="res://utils/tilemap_debug_coordinates.gd" id="5_60v1w"]
+[ext_resource type="PackedScene" uid="uid://dgn7uo77dus0i" path="res://utils/grid_tint.tscn" id="6_ubfr6"]
+[ext_resource type="Script" uid="uid://b8rocr8na0vw7" path="res://pick-ups/pick_up_manager.gd" id="7_anif1"]
+[ext_resource type="Script" uid="uid://bab0cowpfbqgf" path="res://pick-ups/pickup_entry.gd" id="8_sjcjm"]
+[ext_resource type="Resource" uid="uid://4dlrnlkmxkuy" path="res://pick-ups/created_pickups/pickup_data/heal_gradual.tres" id="9_gt4jv"]
+[ext_resource type="Resource" uid="uid://bq8t0b6fk1e7n" path="res://pick-ups/created_pickups/pickup_data/heal_10.tres" id="10_cppe6"]
+[ext_resource type="PackedScene" uid="uid://btt45gb4p850m" path="res://play/camera/camera.tscn" id="11_widxd"]
+[ext_resource type="PackedScene" uid="uid://bs7yj78ykeu7o" path="res://play/hud/hud.tscn" id="12_blqr3"]
+[ext_resource type="AudioStream" uid="uid://d34dg1geeknbo" path="res://sfx/cards.ogg" id="13_i6kgg"]
+[ext_resource type="Script" uid="uid://mm6inbfx8c45" path="res://utils/mouse_follower.gd" id="14_3hd3f"]
+[ext_resource type="Script" uid="uid://bxc680xdvkakb" path="res://play/tile_interactor.gd" id="15_jiw8k"]
+[ext_resource type="PackedScene" uid="uid://dyaldg7fkhf2y" path="res://menus/retry_menu.tscn" id="16_piaim"]
+[ext_resource type="PackedScene" uid="uid://7b6kamn7xtwi" path="res://menus/continue_menu.tscn" id="17_m1pgy"]
+[ext_resource type="PackedScene" uid="uid://bjiculwufo5b8" path="res://menus/pause_menu.tscn" id="18_qmo31"]
+[ext_resource type="Script" uid="uid://6ubbevcqgvmb" path="res://play/levels/colosseum/crowd_sfx.gd" id="20_iwkbt"]
+[ext_resource type="AudioStream" uid="uid://cstfmkcp41c5i" path="res://sfx/crowd-intro.ogg" id="21_x0fp6"]
+[ext_resource type="AudioStream" uid="uid://dhby578o8rkw0" path="res://sfx/crowd-mad.ogg" id="22_gfhy8"]
+[ext_resource type="AudioStream" uid="uid://dr3f8a8r70ef1" path="res://sfx/crowd-shocked.ogg" id="23_xo5nl"]
+[ext_resource type="AudioStream" uid="uid://vy67v53clggd" path="res://sfx/crowd-happy1.ogg" id="24_so05h"]
+[ext_resource type="AudioStream" uid="uid://dd3fkklccwum3" path="res://sfx/crowd-happy2.ogg" id="25_o21hq"]
+[ext_resource type="AudioStream" uid="uid://b2fv1k3hx2jf5" path="res://sfx/crowd-idle-looped.ogg" id="26_garw2"]
+[ext_resource type="Script" uid="uid://dwn3lnpxl8b2m" path="res://play/levels/colosseum/crowd-sfx-idle-waver.gd" id="27_k87p5"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u4q3m"]
+resource_name = "outline"
+texture = ExtResource("4_h874h")
+texture_region_size = Vector2i(128, 72)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_fqe43"]
+tile_shape = 3
+tile_layout = 3
+tile_offset_axis = 1
+tile_size = Vector2i(128, 72)
+uv_clipping = true
+sources/0 = SubResource("TileSetAtlasSource_u4q3m")
+
+[sub_resource type="LabelSettings" id="LabelSettings_pt8uj"]
+font_size = 6
+
+[sub_resource type="Resource" id="Resource_gapp4"]
+script = ExtResource("8_sjcjm")
+data = ExtResource("9_gt4jv")
+metadata/_custom_type_script = "uid://bab0cowpfbqgf"
+
+[sub_resource type="Resource" id="Resource_bmyxl"]
+script = ExtResource("8_sjcjm")
+data = ExtResource("10_cppe6")
+metadata/_custom_type_script = "uid://bab0cowpfbqgf"
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kbuy1"]
+random_pitch = 1.122462
+streams_count = 1
+stream_0/stream = ExtResource("13_i6kgg")
+
+[sub_resource type="Gradient" id="Gradient_3cqig"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.11334552, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fpxwp"]
+gradient = SubResource("Gradient_3cqig")
+width = 560
+height = 420
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="EndlessLevel" type="Node2D" unique_id=13868467 node_paths=PackedStringArray("base_tile_map_layer", "tile_interactor", "hud", "camera", "retry_menu", "continue_menu", "pause_menu", "crowd_sfx")]
+texture_filter = 3
+position = Vector2(480, 270)
+script = ExtResource("1_8ayac")
+base_tile_map_layer = NodePath("TileMapLayers/BaseTileMapLayer")
+tile_interactor = NodePath("MouseFollower/TileMapInteractor")
+hud = NodePath("HUD")
+camera = NodePath("Camera")
+retry_menu = NodePath("CanvasLayer/Retry Menu")
+continue_menu = NodePath("CanvasLayer/Continue Menu")
+pause_menu = NodePath("CanvasLayer/PauseMenu")
+crowd_sfx = NodePath("CrowdSfx")
+play_crowd_intro_on_ready = true
+metadata/_edit_lock_ = true
+
+[node name="TileMapLayers" type="Node2D" parent="." unique_id=994423606]
+position = Vector2(32, 0)
+metadata/_edit_lock_ = true
+
+[node name="BackgroundColosseum" parent="TileMapLayers" unique_id=651320207 instance=ExtResource("2_ryp3p")]
+position = Vector2(0, -66)
+
+[node name="Directors" type="Node2D" parent="TileMapLayers" unique_id=440455703]
+unique_name_in_owner = true
+script = ExtResource("2_e8g44")
+metadata/_edit_lock_ = true
+
+[node name="BaseTileMapLayer" type="TileMapLayer" parent="TileMapLayers" unique_id=1254354450]
+self_modulate = Color(0.73, 0.6789, 0.6424, 0.15686275)
+light_mask = 32768
+material = ExtResource("3_4phqr")
+position = Vector2(-64, -36)
+tile_map_data = PackedByteArray("AAAAAAAAAAAAAAAAAAAAAP//AAAAAAAAAAAAAP7/AAAAAAAAAAAAAP3/AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAIAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAAAAAAAAAAAAAACAAAAAAAAAAAAAAADAAAAAAAAAAAAAAD//wAAAAAAAAAAAAD+/wAAAAAAAAAAAAD9/wAAAAAAAAAAAAABAP//AAAAAAAAAAACAP7/AAAAAAAAAAADAP3/AAAAAAAAAAD//wEAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wMAAAAAAAAAAAD9/wEAAAAAAAAAAAD9/wIAAAAAAAAAAAD+/wEAAAAAAAAAAAACAP//AAAAAAAAAAADAP7/AAAAAAAAAAADAP//AAAAAAAAAAABAAEAAAAAAAAAAAABAAIAAAAAAAAAAAACAAEAAAAAAAAAAAD//wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wIAAAAAAAAAAAD/////AAAAAAAAAAD///7/AAAAAAAAAAD+////AAAAAAAAAAABAP3/AAAAAAAAAAABAP7/AAAAAAAAAAACAP3/AAAAAAAAAAA=")
+tile_set = SubResource("TileSet_fqe43")
+script = ExtResource("5_60v1w")
+show_coordinates_in_editor = true
+tile_coords_debug_text_settings = SubResource("LabelSettings_pt8uj")
+metadata/_edit_lock_ = true
+
+[node name="GridTint" parent="TileMapLayers" unique_id=1487691829 instance=ExtResource("6_ubfr6")]
+visible = false
+metadata/_edit_lock_ = true
+
+[node name="TileHighlight" type="Sprite2D" parent="TileMapLayers" unique_id=646544377]
+unique_name_in_owner = true
+light_mask = 0
+texture = ExtResource("4_h874h")
+metadata/_edit_lock_ = true
+
+[node name="ActionProjections" type="Node2D" parent="TileMapLayers" unique_id=1748832804]
+unique_name_in_owner = true
+top_level = true
+metadata/_edit_lock_ = true
+
+[node name="PickUpManager" type="Node2D" parent="." unique_id=490287025]
+unique_name_in_owner = true
+script = ExtResource("7_anif1")
+spawn_extra_starting_pickups_after_loss_streak = 1
+to_spawn = Array[ExtResource("8_sjcjm")]([SubResource("Resource_gapp4"), SubResource("Resource_bmyxl")])
+metadata/_custom_type_script = "uid://b8rocr8na0vw7"
+metadata/_edit_lock_ = true
+
+[node name="Camera" parent="." unique_id=280332911 instance=ExtResource("11_widxd")]
+metadata/_edit_lock_ = true
+
+[node name="HUD" parent="." unique_id=414291549 instance=ExtResource("12_blqr3")]
+
+[node name="SfxCards" type="AudioStreamPlayer" parent="." unique_id=281212027]
+unique_name_in_owner = true
+stream = SubResource("AudioStreamRandomizer_kbuy1")
+volume_db = -6.0
+max_polyphony = 3
+bus = &"Sfx"
+
+[node name="MouseFollower" type="Node2D" parent="." unique_id=687351869]
+position = Vector2(167, 52)
+script = ExtResource("14_3hd3f")
+metadata/_custom_type_script = "uid://mm6inbfx8c45"
+metadata/_edit_lock_ = true
+
+[node name="TileMapInteractor" type="Node2D" parent="MouseFollower" unique_id=1205975102]
+texture_filter = 2
+script = ExtResource("15_jiw8k")
+metadata/_edit_lock_ = true
+
+[node name="PointLight2D" type="PointLight2D" parent="MouseFollower" unique_id=740285923]
+range_item_cull_mask = 32768
+texture = SubResource("GradientTexture2D_fpxwp")
+metadata/_edit_lock_ = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1228620870]
+
+[node name="Retry Menu" parent="CanvasLayer" unique_id=2012706668 instance=ExtResource("16_piaim")]
+visible = false
+
+[node name="Continue Menu" parent="CanvasLayer" unique_id=2014330921 instance=ExtResource("17_m1pgy")]
+visible = false
+
+[node name="PauseMenu" parent="CanvasLayer" unique_id=339135320 instance=ExtResource("18_qmo31")]
+visible = false
+
+[node name="CrowdSfx" type="Node2D" parent="." unique_id=1008574972]
+script = ExtResource("20_iwkbt")
+
+[node name="Intro" type="AudioStreamPlayer" parent="CrowdSfx" unique_id=154990215]
+stream = ExtResource("21_x0fp6")
+volume_db = -2.0
+bus = &"Crowd"
+
+[node name="Mad" type="AudioStreamPlayer" parent="CrowdSfx" unique_id=1489957011]
+stream = ExtResource("22_gfhy8")
+volume_db = -7.0
+bus = &"Crowd"
+
+[node name="Shocked" type="AudioStreamPlayer" parent="CrowdSfx" unique_id=960113424]
+stream = ExtResource("23_xo5nl")
+volume_db = -7.0
+bus = &"Crowd"
+
+[node name="Happy1" type="AudioStreamPlayer" parent="CrowdSfx" unique_id=2013965007]
+stream = ExtResource("24_so05h")
+volume_db = -8.0
+bus = &"Crowd"
+
+[node name="Happy2" type="AudioStreamPlayer" parent="CrowdSfx" unique_id=875727284]
+stream = ExtResource("25_o21hq")
+volume_db = -8.0
+bus = &"Crowd"
+
+[node name="Idle" type="AudioStreamPlayer" parent="CrowdSfx" unique_id=527815520]
+stream = ExtResource("26_garw2")
+volume_db = -17.0
+bus = &"Crowd"
+parameters/looping = true
+script = ExtResource("27_k87p5")

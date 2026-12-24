@@ -6,6 +6,8 @@
 [ext_resource type="Texture2D" uid="uid://dvuqbrge3doql" path="res://menus/gladiator-godot-icon.png" id="3_yjgyn"]
 [ext_resource type="PackedScene" uid="uid://dfsb03s1gr8a" path="res://legal_menu_screen.tscn" id="5_a63lr"]
 [ext_resource type="Script" uid="uid://djrq7aycfpw12" path="res://menus/save_slots_container.gd" id="5_oblsv"]
+[ext_resource type="Script" uid="uid://6dm7ad853tud" path="res://menus/endless_panel.gd" id="5_pwbes"]
+[ext_resource type="AudioStream" uid="uid://r8yi24w82r84" path="res://sfx/eldritch_11.ogg" id="6_hswy5"]
 
 [sub_resource type="Gradient" id="Gradient_rqbgu"]
 interpolation_mode = 2
@@ -49,11 +51,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_rqbgu")
-current_tab = 0
+current_tab = 4
 tabs_visible = false
 
 [node name="MainMenuTab" type="VBoxContainer" parent="TabContainer" unique_id=719863624]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -99,13 +102,27 @@ unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BigButton"
 disabled = true
-text = "Continue"
+text = "Load Story"
 
 [node name="NewGameButton" type="Button" parent="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer" unique_id=1667745833]
 unique_name_in_owner = true
 layout_mode = 2
 theme_type_variation = &"BigButton"
-text = "New Game"
+text = "New Story"
+
+[node name="Spacer3" type="Control" parent="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer" unique_id=1809533671]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
+
+[node name="EndlessButton" type="Button" parent="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer" unique_id=1134588010]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "New Endless"
+
+[node name="Spacer2" type="Control" parent="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer" unique_id=1450374343]
+custom_minimum_size = Vector2(0, 16)
+layout_mode = 2
 
 [node name="OptionsButton" type="Button" parent="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer" unique_id=1387304094]
 unique_name_in_owner = true
@@ -301,11 +318,87 @@ size_flags_horizontal = 4
 theme_type_variation = &"BigButton"
 text = "Return to Main menu"
 
+[node name="EndlessTab" type="MarginContainer" parent="TabContainer" unique_id=380786000 node_paths=PackedStringArray("continue_endless_button", "display_summary", "audio")]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("5_pwbes")
+continue_endless_button = NodePath("VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer2/ContinueEndlessButton")
+display_summary = NodePath("VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer2/DisplaySummary")
+audio = NodePath("AudioStreamPlayer")
+metadata/_tab_index = 4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="TabContainer/EndlessTab" unique_id=398136251]
+stream = ExtResource("6_hswy5")
+volume_db = -6.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/EndlessTab" unique_id=1872091113]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="TabContainer/EndlessTab/VBoxContainer" unique_id=2059554658]
+custom_minimum_size = Vector2(0, 140)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/EndlessTab/VBoxContainer" unique_id=1425890092]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 24
+
+[node name="Title" type="Label" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer" unique_id=925780990]
+self_modulate = Color(1, 0.34675774, 0.27838564, 1)
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "Endless Mode"
+horizontal_alignment = 1
+
+[node name="Buttons" type="PanelContainer" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer" unique_id=641538870]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons" unique_id=1463092559]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer" unique_id=1156907313]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer" unique_id=1131966088]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="NewEndlessButton" type="Button" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=74444898]
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Start a New Run"
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer" unique_id=1700327358]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ContinueEndlessButton" type="Button" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=218350849]
+layout_mode = 2
+theme_type_variation = &"BigButton"
+text = "Continue"
+
+[node name="DisplaySummary" type="Label" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=612269449]
+layout_mode = 2
+text = "Display summary of hovered save slot."
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer" unique_id=474546241]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="GoBackButton" type="Button" parent="TabContainer/EndlessTab/VBoxContainer/VBoxContainer" unique_id=255371932]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"BigButton"
+text = "Return to Main menu"
+
 [node name="LegalTab" type="MarginContainer" parent="TabContainer" unique_id=1695689373]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-metadata/_tab_index = 4
+metadata/_tab_index = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/LegalTab" unique_id=170098930]
 layout_mode = 2
@@ -328,7 +421,7 @@ theme_override_constants/margin_left = 120
 theme_override_constants/margin_top = 60
 theme_override_constants/margin_right = 120
 theme_override_constants/margin_bottom = 20
-metadata/_tab_index = 5
+metadata/_tab_index = 6
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/CreditsTab" unique_id=1949721270]
 layout_mode = 2
@@ -384,6 +477,7 @@ grow_vertical = 1
 
 [connection signal="pressed" from="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
 [connection signal="pressed" from="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="pressed" from="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer/EndlessButton" to="." method="_on_endless_button_pressed"]
 [connection signal="pressed" from="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
 [connection signal="pressed" from="TabContainer/MainMenuTab/PanelContainer/MarginContainer/VBoxContainer/HBoxContainer/LegalButton" to="." method="_on_legal_button_pressed"]
@@ -409,5 +503,8 @@ grow_vertical = 1
 [connection signal="mouse_exited" from="TabContainer/SelectSaveSlotTab/VBoxContainer/SaveSlotsContainer/VBoxContainer/HBoxContainer/Slot3Button" to="TabContainer/SelectSaveSlotTab/VBoxContainer/SaveSlotsContainer" method="_on_slot_button_mouse_exited" binds= [2]]
 [connection signal="pressed" from="TabContainer/SelectSaveSlotTab/VBoxContainer/SaveSlotsContainer/VBoxContainer/HBoxContainer/Slot3Button" to="TabContainer/SelectSaveSlotTab/VBoxContainer/SaveSlotsContainer" method="_on_slot_button_pressed" binds= [2]]
 [connection signal="pressed" from="TabContainer/SelectSaveSlotTab/VBoxContainer/GoBackButton" to="." method="_on_go_back_button_pressed"]
+[connection signal="pressed" from="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer/NewEndlessButton" to="TabContainer/EndlessTab" method="_on_new_endless_button_pressed"]
+[connection signal="pressed" from="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/Buttons/VBoxContainer/HBoxContainer/VBoxContainer2/ContinueEndlessButton" to="TabContainer/EndlessTab" method="_on_continue_endless_button_pressed"]
+[connection signal="pressed" from="TabContainer/EndlessTab/VBoxContainer/VBoxContainer/GoBackButton" to="." method="_on_go_back_button_pressed"]
 [connection signal="pressed" from="TabContainer/LegalTab/VBoxContainer/ReturnToMainMenuButton" to="." method="_on_go_back_button_pressed"]
 [connection signal="pressed" from="TabContainer/CreditsTab/VBoxContainer/ReturnToMainMenuButton" to="." method="_on_go_back_button_pressed"]

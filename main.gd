@@ -18,6 +18,8 @@ static var VERSION:String:
 		return VERSION
 const LOG_PREFIX:String = "[color=white][b]MAIN[/b]:: "
 
+const ENDLESS_LEVEL_UID: String = "uid://nbv7kflp8sga"
+
 enum SceneBlockers {
 	DARK = 0,
 	LIGHT = 1,
@@ -207,7 +209,10 @@ static func get_project_version() -> String:
 
 static func l(to_print) -> void:
 	print_rich("\n", LOG_PREFIX, to_print)
-	
+
+static func halt(to_print) -> void:
+	l(to_print + "\nGAME EXECUTION HALTED.")
+	breakpoint
 
 static func continue_level() -> void:
 	play_level(PlayerData.this.current_level)
@@ -251,6 +256,10 @@ static func play_level(number: int) -> void:
 				return
 	
 	change_scene_to_file(instance.levels[number], true)
+
+static func play_endless() -> void:
+	l("Beginning endless mode.")
+	change_scene(ResourceLoader.load(ENDLESS_LEVEL_UID))
 
 static func show_options_panel() -> void:
 	if not instance: return

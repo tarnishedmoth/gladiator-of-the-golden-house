@@ -22,6 +22,7 @@ var slot_screen_state: SlotScreenStates
 @onready var main_menu_tab: VBoxContainer = %MainMenuTab
 @onready var select_class_tab: MarginContainer = %SelectClassTab
 @onready var select_art_tab: MarginContainer = %SelectArtTab
+@onready var endless_tab: MarginContainer = %EndlessTab
 
 @onready var legal_tab: MarginContainer = %LegalTab
 @onready var credits_tab: MarginContainer = %CreditsTab
@@ -31,6 +32,8 @@ var slot_screen_state: SlotScreenStates
 
 @onready var continue_button: Button = %ContinueButton
 @onready var new_game_button: Button = %NewGameButton
+@onready var endless_button: Button = %EndlessButton
+
 @onready var options_button: Button = %OptionsButton
 @onready var quit_button: Button = %QuitButton
 
@@ -149,6 +152,10 @@ func _on_new_game_button_pressed() -> void:
 	Main.sfx_blip() ## sfx
 	populate_starting_classes()
 	select_class_tab.show()
+	
+func _on_endless_button_pressed() -> void:
+	Main.sfx_blip() ## sfx
+	endless_tab.show()
 
 
 func _on_options_button_pressed() -> void:

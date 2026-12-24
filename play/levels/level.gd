@@ -372,7 +372,8 @@ func check_objectives() -> void:
 		Main.register_level_progressed()
 		
 		hud.game_progress_timeline.update_value_from_player_data()
-	
+		
+		## show UI
 		Juice.fade_in(continue_menu)
 		await get_tree().process_frame
 		continue_menu.show()
@@ -386,6 +387,7 @@ func check_objectives() -> void:
 		PlayerData.this.current_loss_streak += 1
 		_record_playtime()
 		
+		## show UI
 		Juice.fade_in(retry_menu)
 		await get_tree().process_frame
 		retry_menu.show() #launch retry menu
