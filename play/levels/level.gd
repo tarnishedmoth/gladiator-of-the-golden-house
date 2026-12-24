@@ -3,7 +3,7 @@ class_name Level extends Node2D
 ## Handles basic setup, turn events, and exit of the play scene.
 
 ## Debug printing
-const VERBOSE: bool = false
+const VERBOSE: bool = true
 func p(args):
 	if VERBOSE: print_rich("[bgcolor=red][color=white]", "Level: ", args)
 
