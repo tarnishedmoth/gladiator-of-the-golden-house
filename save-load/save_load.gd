@@ -26,6 +26,8 @@ const SAVE_DIRECTORY: String = "user://saves/"
 const SAVE_EXTENSION: String = ".save"
 const BACKUP_EXTENSION: String = ".old"
 
+const ENDLESS_SAVE_SLOT: int = 99 ## HACK ?
+
 static var current_save_slot: int = 0
 
 class LoadedSave:
@@ -125,6 +127,12 @@ static func get_filepath_for_slot(slot:int = 0) -> String:
 
 #region FILE ACCESS
 
+static func delete_file(file_path: String) -> void:
+	if not DirAccess.dir_exists_absolute(file_path.get_base_dir()):
+		push_error("Failed to access directory.")
+		return
+	DirAccess.remove_absolute(file_path)
+
 static func backup_file(file_path: String) -> void:
 	if not FileAccess.file_exists(file_path):
 		return
@@ -163,8 +171,7 @@ static func _capture_save_to_disk(file_path: String) -> void:
 	file.close()
 	
 	p("saved at %s" % file_path)
-	
-	
+
 ## Returns null if the file does not exist.
 static func load_metadata_from_disk(file_path: String) -> Metadata:
 	if FileAccess.file_exists(file_path):
